@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens (DESIGN.md §2). RGB triplets so every colour supports alpha. ── */
+:root {
+  --c-ink: 16 24 40; --c-ink-2: 24 34 51; --c-ink-3: 31 43 64;
+  --c-cobalt: 47 79 216; --c-cobalt-400: 109 131 242; --c-cobalt-300: 142 162 248;
+  --c-violet: 124 58 237; --c-violet-500: 109 58 230; --c-violet-400: 167 139 250; --c-violet-300: 196 181 253;
+  --c-signal: 34 197 94; --c-cloud: 248 250 252; --c-white: 255 255 255;
+  --c-slate-100: 241 245 249; --c-slate-200: 226 232 240; --c-slate-300: 203 213 225; --c-slate-500: 100 116 139; --c-slate-600: 71 85 105; --c-slate-700: 51 65 85;
+  --c-success: 21 128 61; --c-success-bg: 220 252 231; --c-warning: 180 83 9; --c-danger: 185 28 28; --c-info: 29 78 216; --c-focus: 37 99 235;
+  --g-brand: linear-gradient(100deg, rgb(var(--c-cobalt)), rgb(var(--c-violet-500)));
+  --g-text-dark: linear-gradient(100deg, rgb(var(--c-cobalt-300)), rgb(var(--c-violet-300)));
+  --g-text-light: linear-gradient(100deg, rgb(var(--c-cobalt)), rgb(var(--c-violet)));
+  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif; --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-arabic: 'Cairo Variable', 'Cairo', 'Inter Variable', system-ui, sans-serif; --font-plate: 'B612 Mono', ui-monospace, monospace;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+html { color-scheme: light; scroll-behavior: smooth; }
+body { background: rgb(var(--c-cloud)); color: rgb(var(--c-ink)); font-family: var(--font-body), var(--font-arabic), system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.6; }
+html[lang='ar'] body { font-family: var(--font-arabic), var(--font-body), system-ui, sans-serif; letter-spacing: 0; line-height: 1.75; }
+h1, h2, h3 { font-family: var(--font-display), var(--font-arabic), system-ui, sans-serif; text-wrap: balance; letter-spacing: -0.02em; }
+html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3 { letter-spacing: 0; line-height: 1.3; }
+p, li { text-wrap: pretty; }
+:focus-visible { outline: 3px solid rgb(var(--c-focus)); outline-offset: 2px; border-radius: 4px; }
+.on-dark :focus-visible { outline-color: rgb(var(--c-cobalt-300)); }
+.plate-text { direction: ltr; unicode-bidi: isolate; font-family: var(--font-plate), ui-monospace, monospace; }
+.skip-link { position: absolute; inset-inline-start: 1rem; top: -4rem; background: rgb(var(--c-white)); color: rgb(var(--c-ink)); padding: .5rem 1rem; border-radius: .5rem; z-index: 100; }
+.skip-link:focus { top: 1rem; }
+
+/* Brand grounds & text (kept for app shells) */
+.hero-glow { background-color: rgb(var(--c-ink)); background-image: radial-gradient(55% 60% at 88% -5%, rgb(var(--c-violet) / .42), transparent 70%), radial-gradient(50% 55% at 0% 100%, rgb(var(--c-cobalt) / .40), transparent 70%); }
+.text-brand { background-image: var(--g-text-dark); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.text-brand-light { background-image: var(--g-text-light); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (forced-colors: active) { .text-brand, .text-brand-light, .pp-flow { color: CanvasText; background: none; -webkit-text-fill-color: CanvasText; } }
+
+/* ════════ Website system (DESIGN.md §4, §7) ════════ */
+/* Aurora: three radial layers drifting by transform only, never a blur filter */
+.pp-aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: paint; }
+.pp-aurora i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform; }
+.pp-aurora i:nth-child(1) { background: radial-gradient(closest-side, rgb(var(--c-violet) / .55), transparent 70%); top: -30vmax; inset-inline-end: -20vmax; animation: pp-drift-a 22s ease-in-out infinite alternate; }
+.pp-aurora i:nth-child(2) { background: radial-gradient(closest-side, rgb(var(--c-cobalt) / .55), transparent 70%); bottom: -35vmax; inset-inline-start: -25vmax; animation: pp-drift-b 26s ease-in-out infinite alternate; }
+.pp-aurora i:nth-child(3) { background: radial-gradient(closest-side, rgb(var(--c-cobalt-300) / .22), transparent 70%); top: 15%; inset-inline-start: 35%; width: 40vmax; height: 40vmax; animation: pp-drift-a 30s ease-in-out infinite alternate-reverse; }
+.pp-aurora.is-paused i { animation-play-state: paused; }
+.pp-aurora::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgb(var(--c-white) / .04) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-white) / .04) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(70% 70% at 50% 40%, black, transparent 85%); -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, black, transparent 85%); }
+@keyframes pp-drift-a { to { transform: translate3d(-6vmax, 5vmax, 0) scale(1.08); } }
+@keyframes pp-drift-b { to { transform: translate3d(7vmax, -4vmax, 0) scale(1.1); } }
+
+/* Pointer spotlight over a whole section */
+.pp-spot { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(480px circle at var(--mx, 70%) var(--my, 25%), rgb(var(--c-cobalt-300) / .16), transparent 62%); }
+
+
+.pp-spot-on > .pp-spot { opacity: 1; }
+/* Hero headline: mask reveal per line + flowing gradient */
+.pp-line { display: block; overflow: hidden; padding-block: .08em .22em; margin-block: -.08em -.22em; }
+.pp-line > span { display: block; transform: translateY(112%); animation: pp-line-in .95s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 130ms + 120ms); }
+@keyframes pp-line-in { to { transform: none; } }
+.pp-flow { background-image: linear-gradient(100deg, rgb(var(--c-cobalt-300)), rgb(var(--c-violet-300)), rgb(var(--c-cobalt-300)), rgb(var(--c-violet-300))); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pp-flow 8s linear infinite; }
+@keyframes pp-flow { to { background-position: -300% 0; } }
+
+/* Scroll reveal */
+/* Hidden-until-revealed only when JS is running (html.js); without JS everything is simply visible. */
+.pp-reveal, .pp-word { transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--d, 0ms); }
+.pp-word { display: inline-block; transition-delay: calc(var(--w, 0) * 45ms); }
+html.js .pp-reveal { opacity: 0; transform: translateY(18px); }
+html.js .pp-word { opacity: 0; transform: translateY(.6em); }
+html.js .pp-reveal.is-in, html.js .is-in .pp-word, html.js .pp-word.is-in { opacity: 1; transform: none; }
+
+/* Marquee manifesto */
+.pp-marquee { overflow: hidden; direction: ltr; }
+.pp-marquee__track { display: flex; width: max-content; animation: pp-marquee 38s linear infinite; }
+.pp-marquee:hover .pp-marquee__track { animation-play-state: paused; }
+.pp-marquee__item { white-space: nowrap; padding-inline: 1.75rem; display: inline-flex; align-items: center; gap: 3.5rem; }
+@keyframes pp-marquee { to { transform: translateX(-50%); } }
+[dir='rtl'] .pp-marquee__item { direction: rtl; }
+
+/* Spotlight cards */
+.pp-card { position: relative; border: 1px solid rgb(var(--c-white) / .09); background: rgb(var(--c-white) / .04); border-radius: 22px; overflow: hidden; transition: border-color .25s, transform .3s var(--ease-out); isolation: isolate; }
+.pp-card::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .25s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-cobalt-300) / .22), transparent 65%); }
+.pp-card:hover::before, .pp-card:focus-within::before { opacity: 1; }
+.pp-card:hover { border-color: rgb(var(--c-cobalt-300) / .45); }
+.pp-card--light { border-color: rgb(var(--c-ink) / .1); background: rgb(var(--c-white)); box-shadow: 0 1px 2px rgb(var(--c-ink) / .06), 0 12px 32px -16px rgb(var(--c-ink) / .18); }
+.pp-card--light::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-cobalt) / .10), transparent 65%); }
+
+/* Sonar ping ripple (click feedback) */
+.pp-ripple { position: fixed; z-index: 90; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none; border: 2px solid rgb(var(--c-violet-400)); animation: pp-ripple 1s var(--ease-out) forwards; }
+.pp-ripple:nth-child(2) { animation-delay: .12s; } .pp-ripple:nth-child(3) { animation-delay: .24s; }
+@keyframes pp-ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(18); opacity: 0; } }
+.pp-ping-dot { position: relative; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: rgb(var(--c-violet-300)); }
+.pp-ping-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgb(var(--c-violet-300)); animation: pp-ripple-s 2.2s ease-out infinite; }
+@keyframes pp-ripple-s { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
+
+/* Ladder stepper (bento) */
+.pp-ladder li { position: relative; padding-inline-start: 1.6rem; opacity: .45; animation: pp-ladder 9s infinite; animation-delay: calc(var(--i) * 1.2s); }
+.pp-ladder li::before { content: ''; position: absolute; inset-inline-start: 0; top: .55em; width: .7rem; height: .7rem; border-radius: 50%; background: rgb(var(--c-white) / .25); animation: pp-ladder-dot 9s infinite; animation-delay: calc(var(--i) * 1.2s); }
+@keyframes pp-ladder { 0%, 100% { opacity: .45; } 5%, 30% { opacity: 1; } 40% { opacity: 1; } }
+@keyframes pp-ladder-dot { 0%, 100% { background: rgb(var(--c-white) / .25); } 5%, 100% { background: rgb(var(--c-violet-300)); } }
+
+/* Redaction (clever detail) */
+.pp-redact { display: inline-flex; align-items: center; min-width: 9rem; height: 1.6rem; border-radius: .35rem; background: rgb(var(--c-ink)); color: transparent; position: relative; transition: background .2s; cursor: help; }
+.pp-redact::after { content: attr(data-note); position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; font-weight: 600; color: rgb(var(--c-white)); opacity: 0; transition: opacity .2s; }
+.pp-redact:hover, .pp-redact:focus-visible { background: rgb(var(--c-violet-500)); }
+.pp-redact:hover::after, .pp-redact:focus-visible::after { opacity: 1; }
+
+/* Header states */
+.pp-header { transition: background-color .3s, box-shadow .3s; }
+.pp-header.is-scrolled { background: rgb(var(--c-ink) / .82); box-shadow: 0 1px 0 rgb(var(--c-white) / .08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.pp-link { position: relative; }
+.pp-link::after { content: ''; position: absolute; inset-inline: .75rem; bottom: .35rem; height: 2px; border-radius: 2px; background: var(--g-text-dark); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease-out); }
+[dir='rtl'] .pp-link::after { transform-origin: right; }
+.pp-link:hover::after, .pp-link[aria-current='page']::after { transform: scaleX(1); }
+
+@media (max-width: 640px) { .pp-marquee__track { animation-duration: 52s; } }
+@media (prefers-reduced-motion: reduce) {
+  .pp-aurora i, .pp-line > span, .pp-flow, .pp-marquee__track, .pp-ripple, .pp-ping-dot::after, .pp-ladder li, .pp-ladder li::before { animation: none !important; }
+  .pp-line > span { transform: none; } .pp-reveal, .pp-word { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .pp-ladder li { opacity: 1; } html { scroll-behavior: auto; }
+}
+
+/* Signed-in app: compact type scale (titles are screen titles, not marketing headlines) */
+.app-ui h1 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1.15; letter-spacing: -0.025em; }
+.app-ui h2 { font-size: 1.15rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; }
+.app-ui h3 { font-size: 1rem; }
+html[lang='ar'] .app-ui h1 { line-height: 1.35; }

@@ -1,0 +1,40 @@
+{
+  "name": "plateping",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PlatePing \u2014 a global vehicle notification platform that connects people through license plates.",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @plateping/web",
+    "build": "npm run build -w @plateping/web",
+    "start": "npm run start -w @plateping/web",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "rm -rf .data && npm run db:migrate && npm run db:seed",
+    "worker": "tsx scripts/worker.ts",
+    "retention": "tsx scripts/retention.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "e2e": "tsx scripts/e2e-http.ts",
+    "check:live": "tsx scripts/check-live.ts",
+    "preview": "python3 scripts/build_preview.py preview.html",
+    "docs:openapi": "tsx scripts/gen_openapi.ts",
+    "brand:build": "python3 scripts/build_brand.py && node scripts/build_icons.mjs",
+    "typecheck": "tsc --noEmit -p apps/web && tsc --noEmit -p packages/shared && tsc --noEmit -p packages/config && tsc --noEmit -p packages/notifications",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test",
+    "setup": "node scripts/setup.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

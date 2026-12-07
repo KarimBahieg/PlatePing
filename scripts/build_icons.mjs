@@ -1,0 +1,23 @@
+import sharp from 'sharp';
+import { readFileSync, mkdirSync, copyFileSync } from 'node:fs';
+const L = 'branding/logo/', I = 'branding/icons/';
+mkdirSync(I, { recursive: true });
+const png = async (src, out, size, opts = {}) => sharp(readFileSync(L + src), { density: 384 }).resize(size, opts.h ?? size, { fit: 'contain', background: opts.bg ?? { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(I + out);
+await png('plateping-app-icon.svg', 'app-icon-1024.png', 1024);
+await png('plateping-app-icon-foreground.svg', 'adaptive-foreground-1024.png', 1024);
+await png('plateping-favicon.svg', 'favicon-32.png', 32);
+await png('plateping-favicon.svg', 'favicon-192.png', 192);
+await png('plateping-favicon.svg', 'apple-touch-icon-180.png', 180, { bg: '#101828' });
+await png('plateping-social-avatar.svg', 'social-avatar-400.png', 400);
+// Open Graph card 1200x630: navy ground, cobalt/purple glows, centred lockup
+const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><radialGradient id="a" cx=".85" cy=".05" r=".8"><stop offset="0" stop-color="#7C3AED" stop-opacity=".55"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="b" cx=".05" cy="1" r=".8"><stop offset="0" stop-color="#2F4FD8" stop-opacity=".55"/><stop offset="1" stop-color="#2F4FD8" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="630" fill="#101828"/><rect width="1200" height="630" fill="url(#a)"/><rect width="1200" height="630" fill="url(#b)"/></svg>`);
+const logo = await sharp(readFileSync(L + 'plateping-logo-horizontal-dark.svg'), { density: 300 }).resize({ width: 760 }).png().toBuffer();
+const lm = await sharp(logo).metadata();
+await sharp(bg).composite([{ input: logo, left: Math.round((1200 - lm.width) / 2), top: Math.round((630 - lm.height) / 2) }]).png().toFile(I + 'og-image-1200x630.png');
+mkdirSync('apps/web/src/app', { recursive: true });
+copyFileSync(L + 'plateping-favicon.svg', 'apps/web/src/app/icon.svg');
+copyFileSync(I + 'apple-touch-icon-180.png', 'apps/web/src/app/apple-icon.png');
+mkdirSync('apps/web/public/brand', { recursive: true });
+for (const f of ['plateping-mark.svg', 'plateping-mark-dark.svg', 'plateping-logo-horizontal.svg', 'plateping-logo-horizontal-dark.svg']) copyFileSync(L + f, 'apps/web/public/brand/' + f);
+copyFileSync(I + 'og-image-1200x630.png', 'apps/web/public/brand/og-image.png');
+console.log('icons written');

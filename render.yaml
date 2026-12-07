@@ -1,0 +1,19 @@
+# Render Blueprint — PlatePing PROTOTYPE (simulation mode, fictional data).
+# Dashboard → New → Blueprint → select this repo. You will be asked for DATABASE_URL (a free Neon/Supabase Postgres URL) and BASE_URL.
+services:
+  - type: web
+    name: plateping
+    runtime: node
+    plan: free                      # free instances sleep when idle (first request is slow); upgrade for always-on
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: SIMULATION_MODE, value: "true" }     # prototype: no real email/SMS/push; shows a visible banner
+      - { key: ENABLED_CATEGORIES, value: "blocking,lights,window,alarm,safety,other" }
+      - { key: APP_SECRET, sync: false }            # YOU generate it (see docs/GO-LIVE.md) and use the SAME value when seeding, or demo admin MFA will not decrypt
+      - { key: CRON_SECRET, generateValue: true }
+      - { key: DEV_OUTBOX_KEY, generateValue: true } # protects /dev/outbox: open /dev/outbox?key=<value from the dashboard>
+      - { key: DATABASE_URL, sync: false }
+      - { key: BASE_URL, sync: false }              # e.g. https://plateping.onrender.com

@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "PlatePing", "slug": "plateping", "scheme": "plateping", "version": "0.1.0", "orientation": "portrait",
+    "icon": "./assets/icon.png", "userInterfaceStyle": "light", "newArchEnabled": true,
+    "splash": { "image": "./assets/icon.png", "resizeMode": "contain", "backgroundColor": "#101828" },
+    "ios": { "supportsTablet": false, "bundleIdentifier": "app.plateping.mobile" },
+    "android": { "package": "app.plateping.mobile", "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#101828" } },
+    "plugins": ["expo-router", "expo-secure-store", ["expo-notifications", { "color": "#2563EB" }]],
+    "extra": { "apiUrl": "http://localhost:3000", "eas": { "projectId": "" } }
+  }
+}

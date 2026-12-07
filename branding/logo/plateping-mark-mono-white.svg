@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PlatePing"><title>PlatePing</title><defs><mask id="m-mw"><rect width="64" height="64" fill="#fff"/><path d="M27.5 19.5H37.5V14.8L48.2 26L37.5 37.2V32.5H27.5Z" fill="#000" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></mask></defs>
+<path d="M14 6H35A20 20 0 0 1 35 46H26V54A4 4 0 0 1 22 58H14A4 4 0 0 1 10 54V10A4 4 0 0 1 14 6Z" fill="#FFFFFF" mask="url(#m-mw)"/><circle cx="41" cy="52" r="4.6" fill="#FFFFFF"/></svg>
